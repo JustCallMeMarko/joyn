@@ -12,7 +12,7 @@ export function Nav({ onGetStarted }) {
           <ul className="nav-links">
             <li><a href="#features">Features</a></li>
             <li><a href="#how">How it works</a></li>
-            <li><a href="#get" className="nav-cta-link">Get started</a></li>
+            <li><a href="#/app/welcome" className="nav-cta-link">Get started</a></li>
             <li className="nav-cta"><button type="button" className="btn btn-primary" onClick={onGetStarted}>Get started</button></li>
           </ul>
         </nav>

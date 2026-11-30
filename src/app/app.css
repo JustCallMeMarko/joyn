@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* Tokens from the Joyn deck: ink on paper, one highway-sign green. */
+.joyn-app {
+  --ink: #111111;
+  --paper: #F6F6F3;
+  --card: #FDFDFB;
+  --muted: #5F5F5C;
+  --line: #DEDED8;
+  --line-strong: #C9C9C3;
+  --green: #0B6B47;       /* highway sign green: the customer's segment + confirmations */
+  --green-tint: #E3F0E9;
+  --danger: #A3261B;
+  --head: 'Space Grotesk', system-ui, sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
+  --r-s: 12px;
+  --r-m: 18px;
+  --r-l: 28px;
+  --fast: 160ms;
+  --ease: cubic-bezier(0.28, 0, 0.22, 1);
+
+  min-height: 100dvh;
+  background: #E9E9E4;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.joyn-app *, .joyn-app *::before, .joyn-app *::after { box-sizing: border-box; }
+.joyn-app :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; box-shadow: none; }
+.joyn-app a { color: inherit; text-decoration: none; }
+.joyn-app svg { flex-shrink: 0; }
+
+/* The app lives in a phone-width column; full-bleed on phones. */
+.joyn-app .device {
+  position: relative;
+  max-width: 440px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  background: var(--paper);
+}
+@media (min-width: 600px) {
+  .joyn-app { padding-block: 24px; }
+  .joyn-app .device { min-height: calc(100dvh - 48px); border-radius: 36px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong); }
+}
+
+.joyn-app .screen { display: flex; flex-direction: column; min-height: inherit; }
+.joyn-app .screen.with-tabs { padding-bottom: 88px; }
+.joyn-app .pad { padding: 8px 20px 28px; display: flex; flex-direction: column; flex: 1; }
+.joyn-app .stack { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+
+/* Type scale: 34 / 24 / 18 / 16 / 14 */
+.joyn-app .h1 { font-family: var(--head); font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+.joyn-app .h2 { font-family: var(--head); font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+.joyn-app .h3 { font-family: var(--head); font-size: 18px; font-weight: 600; margin: 8px 0 0; }
+.joyn-app p { margin: 0; }
+.joyn-app .muted { color: var(--muted); }
+.joyn-app .small, .joyn-app .hint { font-size: 14px; }
+.joyn-app .hint { color: var(--muted); }
+.joyn-app .center { text-align: center; }
+.joyn-app .err { color: var(--danger); font-size: 14px; min-height: 0; }
+.joyn-app .err:empty { display: none; }
+.joyn-app .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.joyn-app .ico-xs { width: 16px; height: 16px; }
+.joyn-app .inline { display: inline; vertical-align: -3px; }
+
+/* Top bar */
+.joyn-app .topbar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; padding: 12px 12px 4px; position: sticky; top: 0; background: var(--paper); z-index: 10; }
+.joyn-app .topbar-title { font-family: var(--head); font-size: 18px; font-weight: 600; text-align: center; margin: 0; }
+.joyn-app .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px; border: 0; background: transparent; color: var(--ink); cursor: pointer; transition: background-color var(--fast) var(--ease); }
+.joyn-app .icon-btn:hover { background: var(--line); }
+.joyn-app .icon-btn.dark { background: var(--ink); color: var(--paper); }
+.joyn-app .icon-btn.dark:disabled { background: var(--line-strong); cursor: default; }
+.joyn-app .icon-btn-spacer { width: 44px; }
+
+/* Buttons */
+.joyn-app .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 20px; border-radius: var(--r-s);
+  font: 600 16px/1 var(--body); letter-spacing: 0; border: 2px solid transparent;
+  cursor: pointer; text-align: center;
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.joyn-app .btn:active { transform: scale(0.98); }
+.joyn-app .btn:disabled { cursor: default; opacity: 0.45; transform: none; }
+.joyn-app .btn-dark { background: var(--ink); color: var(--paper); }
+.joyn-app .btn-dark:hover:not(:disabled) { background: #2A2A2A; }
+.joyn-app .btn-green { background: var(--green); color: #fff; }
+.joyn-app .btn-line { background: transparent; color: var(--ink); border-color: var(--ink); }
+.joyn-app .btn-line:hover { background: var(--card); }
+.joyn-app .btn-text { background: transparent; color: var(--ink); min-height: 44px; height: auto; padding: 0 8px; font-size: 15px; }
+.joyn-app .btn-text:hover { text-decoration: underline; }
+.joyn-app .btn-text.danger { color: var(--danger); }
+.joyn-app .btn-sm { min-height: 44px; font-size: 15px; flex: 1; }
+.joyn-app .btn-bottom { margin-top: auto; }
+
+/* Forms */
+.joyn-app .fieldset { display: flex; flex-direction: column; gap: 6px; }
+.joyn-app .grid2 .fieldset { flex: 1; }
+.joyn-app label, .joyn-app legend { font-size: 14px; font-weight: 600; }
+.joyn-app input:not([type='file']), .joyn-app select {
+  width: 100%; min-height: 52px; padding: 0 14px; border: 2px solid var(--line); border-radius: var(--r-s);
+  background: var(--card); color: var(--ink); font: 16px var(--body);
+  transition: border-color var(--fast) var(--ease);
+}
+.joyn-app input:focus, .joyn-app select:focus { border-color: var(--ink); outline: none; }
+.joyn-app input[aria-invalid='true'] { border-color: var(--danger); }
+.joyn-app .code-input { font-family: var(--head); font-size: 28px; letter-spacing: 0.4em; text-align: center; }
+.joyn-app .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.joyn-app .search-pair { display: flex; flex-direction: column; gap: 4px; position: relative; }
+.joyn-app .search-pair .swap { position: absolute; right: 8px; top: 50%; transform: translateY(-30%); background: var(--paper); border: 2px solid var(--line); z-index: 1; }
+.joyn-app .search-pair .fieldset select { padding-right: 60px; }
+.joyn-app .upload { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 14px 16px; border: 2px dashed var(--line-strong); border-radius: var(--r-m); cursor: pointer; font-weight: 500; }
+.joyn-app .upload input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.joyn-app .upload:focus-within { border-color: var(--ink); }
+.joyn-app .upload.has { border-style: solid; border-color: var(--green); background: var(--green-tint); color: var(--green); }
+.joyn-app .segmented { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.joyn-app .segmented legend { margin-bottom: 8px; }
+.joyn-app .segmented button { min-height: 48px; border: 2px solid var(--ink); background: transparent; font: 600 15px var(--body); cursor: pointer; color: var(--ink); }
+.joyn-app .segmented button:first-of-type { border-radius: var(--r-s) 0 0 var(--r-s); }
+.joyn-app .segmented button:last-of-type { border-radius: 0 var(--r-s) var(--r-s) 0; border-left: 0; }
+.joyn-app .segmented button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+
+.joyn-app .steps-bar { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0 0 20px; }
+.joyn-app .steps-bar li { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+.joyn-app .steps-bar li.done { background: var(--ink); }
+.joyn-app .step-icon { width: 56px; height: 56px; border-radius: 28px; display: grid; place-items: center; background: var(--ink); color: var(--paper); }
+
+/* Welcome: the one bold moment. */
+.joyn-app .welcome { background: var(--ink); color: var(--paper); padding: 20px 24px 28px; gap: 28px; min-height: inherit; }
+.joyn-app .welcome-home { font-family: var(--head); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+.joyn-app .welcome-hero { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+.joyn-app .welcome-title { font-family: var(--head); font-size: 44px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 600; margin: 0; }
+.joyn-app .welcome-sub { color: #BDBDB8; font-size: 17px; max-width: 34ch; }
+.joyn-app .welcome-route { display: flex; align-items: center; margin-bottom: 12px; }
+.joyn-app .wr-dot { width: 14px; height: 14px; border-radius: 50%; background: #6A6A66; flex-shrink: 0; }
+.joyn-app .wr-dot.on { background: var(--paper); box-shadow: 0 0 0 4px #2E7D5B; }
+.joyn-app .wr-line { flex: 1.3; height: 3px; background: #4A4A47; }
+.joyn-app .wr-ride { flex: 1; height: 8px; background: #2E9E6F; transform-origin: left; animation: wr-grow 900ms var(--ease) 200ms both; }
+@keyframes wr-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.joyn-app .rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.joyn-app .rules li { display: flex; gap: 14px; align-items: flex-start; }
+.joyn-app .rules li div { display: flex; flex-direction: column; }
+.joyn-app .rules b { font-family: var(--head); font-size: 17px; font-weight: 600; }
+.joyn-app .welcome .rules span { color: #BDBDB8; font-size: 14px; }
+.joyn-app .rules.compact span { color: var(--muted); font-size: 14px; }
+.joyn-app .rules.compact { padding: 16px; border: 2px solid var(--line); border-radius: var(--r-m); }
+.joyn-app .welcome-actions { display: flex; flex-direction: column; gap: 12px; margin-top: auto; }
+.joyn-app .welcome .btn-dark { background: var(--paper); color: var(--ink); }
+.joyn-app .welcome .btn-dark:hover { background: #fff; }
+.joyn-app .welcome .btn-line { border-color: #6A6A66; color: var(--paper); }
+.joyn-app .welcome .btn-line:hover { background: #1E1E1E; }
+
+/* Route strip: the signature element */
+.joyn-app .strip { padding: 6px 7px 0; }
+.joyn-app .strip-track { position: relative; height: 14px; }
+.joyn-app .strip-base { position: absolute; left: 0; right: 0; top: 5px; height: 4px; border-radius: 2px; background: var(--line-strong); }
+.joyn-app .strip-ride { position: absolute; top: 3px; height: 8px; border-radius: 4px; background: var(--green); }
+.joyn-app .strip-dot { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--card); border: 2px solid var(--muted); }
+.joyn-app .strip-dot.on { width: 14px; height: 14px; top: 0; margin-left: -7px; background: var(--green); border-color: var(--card); box-shadow: 0 0 0 2px var(--green); }
+.joyn-app .strip-labels { position: relative; height: 40px; margin-top: 6px; }
+.joyn-app .strip-label { position: absolute; top: 0; font-size: 12px; color: var(--muted); white-space: nowrap; max-width: 30%; overflow: hidden; text-overflow: ellipsis; }
+.joyn-app .strip-label.mid { transform: translateX(-50%); }
+.joyn-app .strip-label.end { transform: translateX(-100%); }
+.joyn-app .strip-label.start { transform: translateX(-4px); }
+.joyn-app .strip-label.on { color: var(--green); font-weight: 600; top: 18px; max-width: none; }
+.joyn-app .strip-label.on.mid, .joyn-app .strip-label.on.end { top: 18px; }
+.joyn-app .ride-card.dark .strip-base { background: #4A4A47; }
+.joyn-app .ride-card.dark .strip-dot { background: var(--ink); border-color: #8A8A86; }
+.joyn-app .ride-card.dark .strip-ride, .joyn-app .ride-card.dark .strip-dot.on { background: #2E9E6F; box-shadow: 0 0 0 2px #2E9E6F; border-color: var(--ink); }
+.joyn-app .ride-card.dark .strip-ride { box-shadow: none; }
+
+/* Cards and panels */
+.joyn-app .ride-card { display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: var(--r-l); }
+.joyn-app .ride-card.dark { background: var(--ink); color: var(--paper); }
+.joyn-app a.ride-card:hover { background: #222; }
+.joyn-app .ride-card-title { font-family: var(--head); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.joyn-app .ride-card-sub { color: #BDBDB8; font-size: 15px; margin-bottom: 8px; }
+.joyn-app .row-note { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 2px solid var(--line); border-radius: var(--r-s); font-weight: 500; }
+.joyn-app .panel { display: flex; flex-direction: column; gap: 14px; padding: 18px; background: var(--card); border: 2px solid var(--line); border-radius: var(--r-m); }
+.joyn-app .panel-title { font-family: var(--head); font-size: 17px; font-weight: 600; margin: 0; }
+
+.joyn-app .legs, .joyn-app .fare { margin: 0; display: flex; flex-direction: column; }
+.joyn-app .legs > div, .joyn-app .fare > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.joyn-app .legs dt { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+.joyn-app .legs dt svg { width: 18px; height: 18px; }
+.joyn-app .legs dd, .joyn-app .fare dd { margin: 0; text-align: right; font-weight: 600; display: flex; flex-direction: column; }
+.joyn-app .legs dd span { font-weight: 400; color: var(--muted); font-size: 14px; }
+.joyn-app .fare dt { color: var(--muted); }
+.joyn-app .fare-total dt { color: var(--ink); font-weight: 600; }
+.joyn-app .fare-total dd { font-family: var(--head); font-size: 24px; color: var(--green); }
+
+.joyn-app .avatar { display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--paper); font: 600 15px var(--head); flex-shrink: 0; }
+.joyn-app .driver { display: flex; gap: 14px; align-items: center; }
+.joyn-app .driver-name { font-family: var(--head); font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.joyn-app .badge { display: inline-flex; align-items: center; gap: 4px; font: 600 13px var(--body); color: var(--green); }
+
+/* Lists */
+.joyn-app .match-list, .joyn-app .req-list, .joyn-app .thread-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.joyn-app .match, .joyn-app .req { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--card); border: 2px solid var(--line); border-radius: var(--r-m); transition: border-color var(--fast) var(--ease); }
+.joyn-app a.match:hover { border-color: var(--ink); }
+.joyn-app .match-top { display: flex; align-items: center; gap: 12px; }
+.joyn-app .match-main { flex: 1; min-width: 0; }
+.joyn-app .match-time { font-family: var(--head); font-size: 17px; font-weight: 600; }
+.joyn-app .match-who { display: flex; align-items: center; gap: 4px; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.joyn-app .match-who svg { color: var(--green); }
+.joyn-app .match-fare { font-family: var(--head); font-size: 20px; font-weight: 600; }
+.joyn-app .req-actions { display: flex; gap: 10px; }
+.joyn-app .thread { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+
+.joyn-app .empty { display: flex; flex-direction: column; gap: 10px; padding: 24px 0; }
+.joyn-app .empty-title { font-family: var(--head); font-size: 20px; font-weight: 600; }
+
+/* Booked */
+.joyn-app .booked { align-items: stretch; }
+.joyn-app .check-circle { width: 88px; height: 88px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; align-self: center; margin-top: 16px; animation: pop 420ms var(--ease) both; }
+.joyn-app .check-circle svg { width: 44px; height: 44px; }
+.joyn-app .check-circle.off { background: var(--line-strong); animation: none; }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Chat */
+.joyn-app .chat { height: 100dvh; max-height: inherit; }
+@media (min-width: 600px) { .joyn-app .chat { height: calc(100dvh - 48px); } }
+.joyn-app .chat-meta { display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 13px; color: var(--green); font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.joyn-app .chat-body { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+.joyn-app .chat-input { display: flex; gap: 8px; padding: 10px 16px 16px; background: var(--paper); }
+
+/* Messages: bubble, sender name, time + Delivered/Seen, typing dots */
+.joyn-app .msg { display: flex; flex-direction: column; max-width: 80%; gap: 3px; }
+.joyn-app .msg.me { align-self: flex-end; align-items: flex-end; }
+.joyn-app .msg.them { align-self: flex-start; align-items: flex-start; }
+.joyn-app .bubble { padding: 10px 14px; border-radius: 18px; font-size: 15px; }
+.joyn-app .msg.me .bubble { background: var(--ink); color: var(--paper); border-bottom-right-radius: 6px; }
+.joyn-app .msg.them .bubble { background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.joyn-app .msg-name { font-size: 12px; font-weight: 600; color: var(--muted); padding-left: 4px; }
+.joyn-app .msg-time { font-size: 11px; color: var(--muted); padding: 0 4px; }
+.joyn-app .bubble.typing { display: flex; gap: 4px; align-items: center; padding: 14px 16px; }
+.joyn-app .bubble.typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite ease-in-out both; }
+.joyn-app .bubble.typing span:nth-child(2) { animation-delay: 0.2s; }
+.joyn-app .bubble.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+
+/* Suggested replies: a scrollable row of chips above the input */
+.joyn-app .chips-row { display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px 2px; scrollbar-width: none; border-top: 1px solid var(--line); }
+.joyn-app .chips-row::-webkit-scrollbar { display: none; }
+.joyn-app .chip { flex-shrink: 0; max-width: 260px; min-height: 40px; padding: 8px 14px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--card); color: var(--ink); font: 500 14px/1.3 var(--body); text-align: left; cursor: pointer; transition: background-color var(--fast) var(--ease); }
+.joyn-app .chip:hover:not(:disabled) { background: var(--green-tint); }
+.joyn-app .chip:disabled { opacity: 0.4; cursor: default; }
+
+/* Tab bar */
+.joyn-app .tabbar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-top: 1px solid var(--line); padding: 6px 4px calc(8px + env(safe-area-inset-bottom)); z-index: 20; }
+@media (min-width: 600px) { .joyn-app .tabbar { bottom: 24px; border-radius: 0 0 36px 36px; } }
+.joyn-app .tab { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; justify-content: center; font-size: 12px; font-weight: 500; color: #8A8A86; border-radius: var(--r-s); }
+.joyn-app .tab.active { color: var(--ink); font-weight: 600; }
+.joyn-app .tab:hover { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .joyn-app *, .joyn-app *::before, .joyn-app *::after { animation: none !important; transition: none !important; }
+}
+
+/* Screens with no top bar (home) get breathing room at the top. */
+.joyn-app .screen > .pad:first-child { padding-top: 32px; }
+.joyn-app .search-pair .swap { right: 40px; top: 50%; transform: translateY(-20%); width: 40px; height: 40px; }
+.joyn-app .stop-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; counter-reset: stop; }
+.joyn-app .stop-list li { counter-increment: stop; font-size: 13px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper); }
+.joyn-app .stop-list li::before { content: counter(stop) '. '; color: var(--muted); }
+.joyn-app .panel > .fare:first-child > div:first-child { border-top: 0; padding-top: 0; }
