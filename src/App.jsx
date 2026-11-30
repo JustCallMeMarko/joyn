@@ -1,73 +1,26 @@
-import { useState, useRef, useCallback } from 'react';
 import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
 import { Features } from './components/Features';
 import { HowItWorks } from './components/HowItWorks';
 import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
-import { GetStartedDialog } from './components/GetStartedDialog';
+import { navigate } from './router';
+
+// Every "Get started" on the landing page opens the app's onboarding flow.
+// (The old email waitlist dialog, components/GetStartedDialog.jsx, is no longer used.)
+const startApp = () => navigate('/app/welcome');
 
 export default function App() {
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [view, setView] = useState('form');
-  const [email, setEmail] = useState('');
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-  const triggerRef = useRef(null);
-
-  const openDialog = useCallback((trigger) => {
-    triggerRef.current = trigger || null;
-    setView('form');
-    setError('');
-    setEmail('');
-    setLoading(false);
-    setDialogOpen(true);
-  }, []);
-
-  const closeDialog = useCallback(() => {
-    setDialogOpen(false);
-    setView('form');
-    setError('');
-    setEmail('');
-    setLoading(false);
-  }, []);
-
-  const handleSubmit = useCallback((value) => {
-    const v = value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
-      setError('Enter a valid email address.');
-      return;
-    }
-    setError('');
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setView('success');
-    }, 900);
-  }, []);
-
   return (
     <>
-      <Nav onGetStarted={openDialog} />
+      <Nav onGetStarted={startApp} />
       <main id="top">
-        <Hero onGetStarted={openDialog} />
+        <Hero onGetStarted={startApp} />
         <Features />
         <HowItWorks />
-        <FinalCTA onGetStarted={openDialog} />
+        <FinalCTA onGetStarted={startApp} />
       </main>
       <Footer />
-      <GetStartedDialog
-        open={dialogOpen}
-        onClose={closeDialog}
-        onSubmit={handleSubmit}
-        email={email}
-        setEmail={setEmail}
-        error={error}
-        setError={setError}
-        loading={loading}
-        view={view}
-        triggerRef={triggerRef}
-      />
     </>
   );
 }
